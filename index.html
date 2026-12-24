@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video to GIF</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Video to GIF</h1>
+        <p>
+          Turn a few seconds of a video into a looping GIF. Set the start and
+          end, the width, the frame rate, and a caption. No upload, no
+          watermark, nothing to install.
+        </p>
+        <a
+          href="https://xnian.app/files/video-to-gif/?utm_source=github&utm_medium=referral&utm_campaign=video_to_gif"
+          >Try the live online demo</a
+        >
+      </header>
+      <section
+        class="tool"
+        data-gif="video-to-gif"
+        data-ui='{"tooLarge":"This file is {size}. Files above {limit} do not fit in a browser tab, so they need a program on the computer.","notMedia":"This is not a video or audio file that the page can read.","noTracks":"This file has neither a picture nor a sound track.","damaged":"This file could not be opened. It may be damaged or in a format the page does not know.","unreadablePicture":"This browser cannot read the picture of this file.","unreadableSound":"This browser cannot read the sound of this file.","unknownFormatPicture":"The format of the picture is not known.","unknownFormatSound":"The format of the sound is not known.","cannotCreatePicture":"This browser cannot create the picture format that the result needs.","cannotCreateSound":"This browser cannot create the sound format that the result needs.","cannotCopyPicture":"The picture would have to be converted, which this tool does not do.","cannotCopySound":"The sound would have to be converted, which this tool does not do.","notConvertedPicture":"The picture could not be converted.","notConvertedSound":"The sound could not be converted.","failed":"This file could not be converted.","unknownCodec":"unknown","drop":"Drop a video here, or click to choose","dropNote":"A part of it becomes a GIF, right in this browser. The video is never uploaded.","enableJavaScript":"Enable JavaScript to make a GIF.","whichPart":"Which part","startAt":"Start at","endAt":"End at","markStart":"Start where the video is paused","markEnd":"End where the video is paused","howItLooks":"How it looks","width":"Width","frameRate":"Frames per second","dither":"Soften colour bands (a little larger file)","caption":"Caption on every frame (optional)","captionPlaceholder":"For example: Wait for it","captionPosition":"Caption position","positionBottom":"Bottom","positionTop":"Top","make":"Make GIF","progress":"Progress","cancel":"Cancel","finishedGif":"The finished GIF","download":"Download GIF","saveMp4":"Save this clip as MP4 instead","startOver":"Start over","intro":"Cut a few seconds from a video and save them as a looping GIF. Pick the start and the end, the size, and the speed. The video never leaves your device.","settingsChanged":"The settings changed. Make the GIF again to see the new result.","tooBulky":"This clip would make a GIF of roughly {size}, which browsers play slowly or not at all. Shorten the clip, lower the width, or choose fewer frames per second.","estimate":{"one":"{n} picture at {width} × {height} px, roughly {size}.","other":"{n} pictures at {width} × {height} px, roughly {size}."},"gifIsLarge":"A GIF is a large format: an MP4 of the same clip is often ten times smaller.","reading":"Reading the video. The conversion engine loads the first time, which takes a moment…","noFrameDecoder":"This browser cannot read the single frames of a video, which making a GIF needs. Current versions of Chrome, Edge, Safari, and Firefox can.","noPictureTrack":"This file has no picture to turn into a GIF.","cannotDecode":"This browser cannot read the {codec} picture of this file. Current versions of Chrome, Edge, and Safari handle the most formats.","video":"Video","fileSize":"File size","picture":"Picture","sound":"Sound","soundTrack":"{codec}. A GIF has none.","none":"None","clipLimit":"GIF files grow fast, so a clip is limited to {limit} seconds. This video is {length} long. Pick the part you need.","ready":"The video is ready. Choose the part and the look, then make the GIF.","stoppedWithVideo":"Stopped. The video is still here, so you can start again.","makeFailed":"The GIF could not be made. The file may use something this browser cannot handle. Loading the page again and trying once more is worth a shot.","loadingMaker":"Loading the GIF maker…","cannotDraw":"This browser cannot draw the frames of the video.","making":"Making the GIF. Short clips take a few seconds…","noFrames":"No picture could be read from this part of the video.","size":"Size","pictures":"Pictures","picturesPerSecond":"{frames} at {rate} per second","clipLength":"Length","repeatsForever":"The GIF repeats forever and has no sound.","mp4IfSoundMatters":"Save this clip as MP4 instead if the sound matters.","loadsSlowly":"A GIF this large loads slowly for some viewers. A lower width or fewer frames per second makes it smaller.","done":"Done. The GIF plays above. Check it, then download it.","savingMp4":"Saving the clip as MP4…","stoppedWithGif":"Stopped. The GIF is still here.","savedMp4":"The clip was saved as MP4 ({size}). It has no sound, like the GIF."}'
+        aria-label="Cut a few seconds from a video and save them as a looping GIF. Pick the start and the end, the size, and the speed. The video never leaves your device."
+      >
+        <div class="tool-body">
+          <label class="drop" tabindex="0" data-drop
+            ><input
+              type="file"
+              accept="video/*,.mkv,.mov"
+              hidden
+              data-file
+            /><strong>Drop a video here, or click to choose</strong
+            ><span
+              >A part of it becomes a GIF, right in this browser. The video is
+              never uploaded.</span
+            ></label
+          ><noscript
+            ><p class="status">Enable JavaScript to make a GIF.</p></noscript
+          >
+          <div class="vg-source" data-source hidden>
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              class="vg-player"
+              data-player
+            ></video>
+            <dl class="stats" data-stats></dl>
+          </div>
+          <fieldset class="options" data-options hidden>
+            <legend>Which part</legend>
+            <div class="vg-pair">
+              <label class="field"
+                ><span>Start at <b data-start-label>0.0 s</b></span
+                ><input
+                  type="range"
+                  min="0"
+                  max="9.9"
+                  step="0.1"
+                  value="0"
+                  data-start /></label
+              ><label class="field"
+                ><span>End at <b data-end-label>10.0 s</b></span
+                ><input
+                  type="range"
+                  min="0.1"
+                  max="10"
+                  step="0.1"
+                  value="10"
+                  data-end
+              /></label>
+            </div>
+            <div class="tool-row">
+              <button type="button" class="button secondary" data-mark-start>
+                Start where the video is paused</button
+              ><button type="button" class="button secondary" data-mark-end>
+                End where the video is paused
+              </button>
+            </div>
+            <p class="vg-note" data-limit hidden></p>
+          </fieldset>
+          <fieldset class="options" data-options hidden>
+            <legend>How it looks</legend>
+            <div class="vg-pair">
+              <label class="field"
+                ><span>Width <b data-width-label>480 px</b></span
+                ><input
+                  type="range"
+                  min="120"
+                  max="800"
+                  step="2"
+                  value="480"
+                  data-width /></label
+              ><label class="field"
+                ><span>Frames per second</span
+                ><select data-rate>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="12.5" selected>12.5</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                  <option value="25">25</option>
+                </select></label
+              >
+            </div>
+            <label class="check"
+              ><input type="checkbox" checked data-dither /> Soften colour bands
+              (a little larger file)</label
+            >
+            <div class="vg-pair">
+              <label class="field"
+                ><span>Caption on every frame (optional)</span
+                ><input
+                  type="text"
+                  maxlength="120"
+                  placeholder="For example: Wait for it"
+                  data-text /></label
+              ><label class="field"
+                ><span>Caption position</span
+                ><select data-position>
+                  <option value="bottom" selected>Bottom</option>
+                  <option value="top">Top</option>
+                </select></label
+              >
+            </div>
+            <p class="vg-note" data-estimate></p>
+          </fieldset>
+          <div class="tool-row" data-make-row hidden>
+            <button type="button" class="button" data-make disabled>
+              Make GIF
+            </button>
+          </div>
+          <div class="vg-run" data-run hidden>
+            <div
+              class="meter"
+              role="progressbar"
+              aria-label="Progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              data-meter
+            >
+              <div class="meter-fill"></div>
+            </div>
+            <div class="tool-row">
+              <p data-percent>0%</p>
+              <button type="button" class="button secondary" data-cancel>
+                Cancel
+              </button>
+            </div>
+          </div>
+          <div class="vg-result" data-result hidden>
+            <img alt="The finished GIF" class="vg-gif" data-preview />
+            <dl class="stats" data-out-stats></dl>
+            <p class="vg-note" data-report></p>
+            <div class="tool-row">
+              <button type="button" class="button" data-download>
+                Download GIF</button
+              ><button type="button" class="button secondary" data-mp4>
+                Save this clip as MP4 instead</button
+              ><button type="button" class="button secondary" data-clear>
+                Start over
+              </button>
+            </div>
+          </div>
+          <p class="status" data-status role="status">
+            Cut a few seconds from a video and save them as a looping GIF. Pick
+            the start and the end, the size, and the speed. The video never
+            leaves your device.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <a
+          href="https://xnian.app/files/video-to-gif/?utm_source=github&utm_medium=referral&utm_campaign=video_to_gif"
+          >Made by XNian Studio</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
